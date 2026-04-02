@@ -69,7 +69,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 },
               ),
               DropdownButtonFormField<TransactionType>(
-                value: _selectedType,
+                initialValue: _selectedType,
                 items: TransactionType.values.map((type) {
                   return DropdownMenuItem(value: type, child: Text(type.toString().split('.').last));
                 }).toList(),
