@@ -16,17 +16,26 @@ class InsightsScreen extends StatelessWidget {
       body: Consumer<TransactionProvider>(
         builder: (context, transactionProvider, child) {
           final spendingByCategory = transactionProvider.spendingByCategory;
-          final List<PieChartSectionData> sections = [];
-
+          final List<Color> colors = [
+            Colors.blue,
+            Colors.red,
+            Colors.green,
+            Colors.orange,
+            Colors.purple,
+            Colors.teal,
+          ];
+          int i = 0;
           spendingByCategory.forEach((category, amount) {
             sections.add(
               PieChartSectionData(
                 value: amount,
                 title: category,
+                color: colors[i % colors.length],
                 radius: 100,
                 titleStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
               ),
             );
+            i++;
           });
 
           return Column(

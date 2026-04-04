@@ -26,4 +26,12 @@ class TransactionProvider with ChangeNotifier {
   double get totalIncome => transactions.where((t) => t.type == TransactionType.income).fold(0, (sum, t) => sum + t.amount);
   double get totalExpenses => transactions.where((t) => t.type == TransactionType.expense).fold(0, (sum, t) => sum + t.amount);
   double get currentBalance => totalIncome - totalExpenses;
+
+  Map<String, double> get spendingByCategory {
+    final Map<String, double> result = {};
+    for (final t in transactions.where((t) => t.type == TransactionType.expense)) {
+      result[t.category] = (result[t.category] ?? 0) + t.amount;
+    }
+    return result;
+  }
 }

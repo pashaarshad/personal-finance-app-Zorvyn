@@ -164,13 +164,13 @@ class DashboardScreen extends StatelessWidget {
                   alignment: BarChartAlignment.spaceAround,
                   maxY: 100, // This should be dynamic based on data
                   barGroups: [
-                    _makeGroupData(0, 20),
-                    _makeGroupData(1, 30),
-                    _makeGroupData(2, 10),
-                    _makeGroupData(3, 50),
-                    _makeGroupData(4, 70),
-                    _makeGroupData(5, 15),
-                    _makeGroupData(6, 40),
+                    _makeGroupData(context, 0, 20),
+                    _makeGroupData(context, 1, 30),
+                    _makeGroupData(context, 2, 10),
+                    _makeGroupData(context, 3, 50),
+                    _makeGroupData(context, 4, 70),
+                    _makeGroupData(context, 5, 15),
+                    _makeGroupData(context, 6, 40),
                   ],
                   titlesData: FlTitlesData(
                      show: true,
@@ -212,8 +212,8 @@ class DashboardScreen extends StatelessWidget {
                                text = const Text('', style: style);
                                break;
                            }
-                           return SideTitleWidget(
-                             axisSide: meta.axisSide,
+                            return SideTitleWidget(
+                              meta: meta,
                              space: 16,
                              child: text,
                            );
@@ -245,7 +245,7 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  BarChartGroupData _makeGroupData(int x, double y) {
+  BarChartGroupData _makeGroupData(BuildContext context, int x, double y) {
     return BarChartGroupData(
       x: x,
       barRods: [

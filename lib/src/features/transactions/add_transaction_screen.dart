@@ -8,7 +8,7 @@ class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
 
   @override
-  _AddTransactionScreenState createState() => _AddTransactionScreenState();
+  State<AddTransactionScreen> createState() => _AddTransactionScreenState();
 }
 
 class _AddTransactionScreenState extends State<AddTransactionScreen> {
@@ -69,7 +69,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 },
               ),
               DropdownButtonFormField<TransactionType>(
-                initialValue: _selectedType,
+                value: _selectedType,
                 items: TransactionType.values.map((type) {
                   return DropdownMenuItem(value: type, child: Text(type.toString().split('.').last));
                 }).toList(),

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const Color primarySeedColor = Colors.deepPurple;
+  static const MaterialColor primarySeedColor = Colors.deepPurple;
 
   static final TextTheme appTextTheme = TextTheme(
     displayLarge: GoogleFonts.oswald(fontSize: 57, fontWeight: FontWeight.bold),
