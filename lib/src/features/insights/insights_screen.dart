@@ -25,6 +25,7 @@ class InsightsScreen extends StatelessWidget {
             Colors.teal,
           ];
           int i = 0;
+          final List<PieChartSectionData> sections = [];
           spendingByCategory.forEach((category, amount) {
             sections.add(
               PieChartSectionData(
