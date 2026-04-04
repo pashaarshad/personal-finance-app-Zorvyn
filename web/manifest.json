@@ -1,6 +1,6 @@
 {
-    "name": "myapp",
-    "short_name": "myapp",
+    "name": "finflow",
+    "short_name": "finflow",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
