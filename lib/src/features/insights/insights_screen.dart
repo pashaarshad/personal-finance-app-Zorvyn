@@ -17,7 +17,6 @@ class InsightsScreen extends StatefulWidget {
 }
 
 class _InsightsScreenState extends State<InsightsScreen> {
-  int _periodIndex = 0; // 0=Week, 1=Month
 
   @override
   Widget build(BuildContext context) {
