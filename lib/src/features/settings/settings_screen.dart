@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/constants.dart';
+import '../../widgets/beautiful_background.dart';
 import '../../widgets/glass_card.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -9,10 +10,11 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('Settings')),
-      body: ListView(
+    return BeautifulBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(title: const Text('Settings')),
+        body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           // Profile
@@ -63,7 +65,7 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 20),
         ],
       ),
-    );
+    ));
   }
 
   Widget _settingsTile(IconData icon, String title, String subtitle, Color iconColor) {

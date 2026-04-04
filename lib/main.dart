@@ -42,7 +42,7 @@ class FinFlowApp extends StatelessWidget {
     return MaterialApp(
       title: 'FinFlow',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
       home: const SplashScreen(),
     );
   }

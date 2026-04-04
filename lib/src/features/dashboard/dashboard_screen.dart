@@ -7,8 +7,9 @@ import '../../utils/formatters.dart';
 import '../../utils/constants.dart';
 import '../../providers/transaction_provider.dart';
 import '../../providers/goal_provider.dart';
-import '../../widgets/glass_card.dart';
 import '../../widgets/animated_counter.dart';
+import '../../widgets/beautiful_background.dart';
+import '../../widgets/glass_card.dart';
 import '../../models/transaction_model.dart';
 import '../transactions/add_transaction_screen.dart';
 import '../settings/settings_screen.dart';
@@ -30,10 +31,10 @@ class DashboardScreen extends StatelessWidget {
       );
     }
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: CustomScrollView(
+    return BeautifulBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: CustomScrollView(
           slivers: [
             // App Bar
             SliverToBoxAdapter(
@@ -74,7 +75,7 @@ class DashboardScreen extends StatelessWidget {
                         width: 44,
                         height: 44,
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: AppColors.surface.withValues(alpha: 0.8),
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: AppColors.divider,
@@ -177,17 +178,17 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ),
 
-            const SliverToBoxAdapter(child: SizedBox(height: 20)),
+            const SliverToBoxAdapter(child: SizedBox(height: 100)),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const AddTransactionScreen()),
+          ),
+          backgroundColor: AppColors.primary,
+          child: const Icon(Icons.add, color: Colors.white, size: 28),
         ),
-        backgroundColor: AppColors.primary,
-        child: const Icon(Icons.add, color: Colors.black, size: 28),
       ),
     );
   }
@@ -210,19 +211,15 @@ class _BalanceCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF1A3A4A), Color(0xFF0D1F2D)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: AppColors.balanceGradient,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppColors.primary.withOpacity(0.2),
+          color: AppColors.primary.withValues(alpha: 0.2),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withOpacity(0.1),
+            color: AppColors.primary.withValues(alpha: 0.1),
             blurRadius: 20,
             offset: const Offset(0, 8),
           ),
@@ -235,7 +232,7 @@ class _BalanceCard extends StatelessWidget {
             'Total Balance',
             style: GoogleFonts.outfit(
               fontSize: 14,
-              color: AppColors.textSecondary,
+              color: Colors.white70,
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -246,7 +243,7 @@ class _BalanceCard extends StatelessWidget {
             style: GoogleFonts.outfit(
               fontSize: 36,
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: Colors.white,
             ),
           ),
           const SizedBox(height: 20),
@@ -263,7 +260,7 @@ class _BalanceCard extends StatelessWidget {
               Container(
                 width: 1,
                 height: 40,
-                color: AppColors.divider,
+                color: Colors.white24,
               ),
               Expanded(
                 child: _StatItem(
@@ -303,7 +300,7 @@ class _StatItem extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.15),
+            color: color.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(icon, size: 18, color: color),
@@ -316,7 +313,7 @@ class _StatItem extends StatelessWidget {
               label,
               style: GoogleFonts.outfit(
                 fontSize: 12,
-                color: AppColors.textSecondary,
+                color: Colors.white70,
               ),
             ),
             Text(
@@ -357,7 +354,7 @@ class _WeeklyChart extends StatelessWidget {
                 'Weekly Spending',
                 style: GoogleFonts.outfit(
                   fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -384,7 +381,7 @@ class _WeeklyChart extends StatelessWidget {
                         '$day\n₹${rod.toY.toInt()}',
                         GoogleFonts.outfit(
                           color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w600,
                           fontSize: 12,
                         ),
                       );
@@ -407,6 +404,7 @@ class _WeeklyChart extends StatelessWidget {
                             data.keys.elementAt(index),
                             style: GoogleFonts.outfit(
                               fontSize: 11,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.textSecondary,
                             ),
                           ),
@@ -502,7 +500,7 @@ class _GoalProgressMini extends StatelessWidget {
                   goal.title,
                   style: GoogleFonts.outfit(
                     fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -520,7 +518,7 @@ class _GoalProgressMini extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: AppColors.savings.withOpacity(0.15),
+              color: AppColors.savings.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -548,31 +546,42 @@ class _TransactionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isExpense = transaction.type == TransactionType.expense;
 
-    return Container(
+    return GlassCard(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.divider.withOpacity(0.3)),
-      ),
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      borderRadius: 16,
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
-              color: (isExpense ? AppColors.expense : AppColors.income)
-                  .withOpacity(0.12),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.1),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
-            child: Center(
-              child: Text(
-                transaction.category.emoji,
-                style: const TextStyle(fontSize: 20),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Image.network(
+                transaction.category.imageUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  color: AppColors.surfaceVariant,
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.image_not_supported,
+                    color: AppColors.textTertiary,
+                  ),
+                ),
               ),
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -580,20 +589,23 @@ class _TransactionTile extends StatelessWidget {
                 Text(
                   transaction.category.label,
                   style: GoogleFonts.outfit(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
                   ),
                 ),
                 if (transaction.notes != null && transaction.notes!.isNotEmpty)
-                  Text(
-                    transaction.notes!,
-                    style: GoogleFonts.outfit(
-                      fontSize: 12,
-                      color: AppColors.textTertiary,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Text(
+                      transaction.notes!,
+                      style: GoogleFonts.outfit(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
               ],
             ),
@@ -604,15 +616,16 @@ class _TransactionTile extends StatelessWidget {
               Text(
                 '${isExpense ? '-' : '+'}${Formatters.currency(transaction.amount)}',
                 style: GoogleFonts.outfit(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
                   color: isExpense ? AppColors.expense : AppColors.income,
                 ),
               ),
+              const SizedBox(height: 2),
               Text(
                 Formatters.dateRelative(transaction.date),
                 style: GoogleFonts.outfit(
-                  fontSize: 11,
+                  fontSize: 12,
                   color: AppColors.textTertiary,
                 ),
               ),

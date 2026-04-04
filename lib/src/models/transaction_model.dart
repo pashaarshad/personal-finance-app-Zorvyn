@@ -1,26 +1,26 @@
 enum TransactionType { income, expense }
 
 enum TransactionCategory {
-  food('Food & Dining', '🍕'),
-  transport('Transport', '🚗'),
-  shopping('Shopping', '🛍️'),
-  entertainment('Entertainment', '🎬'),
-  health('Health', '💊'),
-  education('Education', '📚'),
-  bills('Bills & Utilities', '📄'),
-  salary('Salary', '💰'),
-  freelance('Freelance', '💼'),
-  investment('Investment', '📈'),
-  gift('Gift', '🎁'),
-  groceries('Groceries', '🛒'),
-  coffee('Coffee', '☕'),
-  rent('Rent', '🏠'),
-  subscription('Subscription', '📱'),
-  other('Other', '📌');
+  food('Food & Dining', 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200&q=80&auto=format&fit=crop'),
+  transport('Transport', 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=200&q=80&auto=format&fit=crop'),
+  shopping('Shopping', 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=200&q=80&auto=format&fit=crop'),
+  entertainment('Entertainment', 'https://images.unsplash.com/photo-1603190287605-e6ade32fa852?w=200&q=80&auto=format&fit=crop'),
+  health('Health', 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=200&q=80&auto=format&fit=crop'),
+  education('Education', 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80&auto=format&fit=crop'),
+  bills('Bills & Utilities', 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=200&q=80&auto=format&fit=crop'),
+  salary('Salary', 'https://images.unsplash.com/photo-1580519542036-ed47f3e42c26?w=200&q=80&auto=format&fit=crop'),
+  freelance('Freelance', 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=200&q=80&auto=format&fit=crop'),
+  investment('Investment', 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=200&q=80&auto=format&fit=crop'),
+  gift('Gift', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=200&q=80&auto=format&fit=crop'),
+  groceries('Groceries', 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=200&q=80&auto=format&fit=crop'),
+  coffee('Coffee', 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=200&q=80&auto=format&fit=crop'),
+  rent('Rent', 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=200&q=80&auto=format&fit=crop'),
+  subscription('Subscription', 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=200&q=80&auto=format&fit=crop'),
+  other('Other', 'https://images.unsplash.com/photo-1605642436856-14fbbe28b9c6?w=200&q=80&auto=format&fit=crop');
 
   final String label;
-  final String emoji;
-  const TransactionCategory(this.label, this.emoji);
+  final String imageUrl;
+  const TransactionCategory(this.label, this.imageUrl);
 }
 
 class TransactionModel {
